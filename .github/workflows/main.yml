@@ -21,15 +21,12 @@ jobs:
         shell: pwsh
         run: |
           Write-Host "Enabling Windows IP Routing..."
-          # 1. Enable IP Routing in the Windows Registry
           Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name "IPEnableRouter" -Value 1
-          
-          # 2. Start the Routing and Remote Access service
           Start-Service RemoteAccess -ErrorAction SilentlyContinue
           
           Write-Host "Advertising Tailscale Exit Node..."
-          # 3. Tell Tailscale to act as an exit node
-          tailscale up --advertise-exit-node
+          # Use 'set' instead of 'up' to safely update the setting
+          tailscale set --advertise-exit-node
           
           Write-Host "✅ Node is ready. Go to your Tailscale Admin Console to approve it."
 
